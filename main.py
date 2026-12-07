@@ -35,6 +35,8 @@ read_data()
 
 @eel.expose
 def addToBase(i,name, color, col, row, len):
+        if sum(1 for _ in color) != 3:
+            raise ValueError('color must contain exactly 3 components')
         
         colorR = color[0]
         colorG = color[1]
@@ -58,12 +60,10 @@ def addToBase(i,name, color, col, row, len):
 
 @eel.expose
 def remove(i):
-     i = i[-1]
-    #  print(i)
-     cursor.execute(f'''DELETE FROM task
-                    WHERE i = {i} ''')
-     con.commit()
-     read_data()
+    i = int(str(i).removeprefix('task'))
+    cursor.execute('DELETE FROM task WHERE i = ?', (i,))
+    con.commit()
+    read_data()
 
 
 
